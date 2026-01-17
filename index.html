@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talahanayan ng 2026 - Polygamy Rules</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        h1:hover {
+            transform: scale(1.05);
+            color: #764ba2;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .image-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .image-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 2s ease;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+
+        .image-card:hover img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            transform: scale(1.1);
+        }
+
+        .image-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 2s ease;
+            pointer-events: none;
+        }
+
+        .image-card:hover::before {
+            opacity: 1;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.8),
+                           0 0 40px rgba(118, 75, 162, 0.6),
+                           0 0 60px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(118, 75, 162, 0.8),
+                           0 0 50px rgba(102, 126, 234, 0.6),
+                           0 0 70px rgba(118, 75, 162, 0.4);
+            }
+        }
+
+        .image-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 20px 15px 15px;
+            font-weight: bold;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover .image-title {
+            transform: translateY(0);
+        }
+
+        .links-section {
+            margin-top: 40px;
+        }
+
+        .link-item {
+            background: white;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .link-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .link-title {
+            font-size: 1.2em;
+            color: #4a5568;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .link-url {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+
+        .link-url:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .speakable {
+            cursor: pointer;
+            color: #667eea;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .speakable:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .voice-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .voice-btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .male-voice {
+            background: #4299e1;
+            color: white;
+        }
+
+        .female-voice {
+            background: #ed64a6;
+            color: white;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="speakable" data-text="Talahanayan ng Polygamy Rules para sa 2026">
+            📅 TALAHANAYAN NG 2026 - POLYGAMY RULES 📅
+        </h1>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Buwan</th>
+                        <th>Petsa</th>
+                        <th>Regla</th>
+                        <th>Deskripsyon</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="speakable" data-text="Enero">Enero</td>
+                        <td class="speakable" data-text="Enero 17">Enero 17</td>
+                        <td class="speakable" data-text="3 Commandments of Polygamy">3 Commandments of Polygamy</td>
+                        <td class="speakable" data-text="Mga pangunahing alituntunin sa polygamy">Mga pangunahing alituntunin sa polygamy</td>
+                        <td class="speakable" data-text="Active">✅ Active</td>
+                    </tr>
+                    <tr>
+                        <td class="speakable" data-text="Enero">Enero</td>
+                        <td class="speakable" data-text="Enero 17">Enero 17</td>
+                        <td class="speakable" data-text="Age 30 Polygamy Rule">Age 30 Polygamy Rule</td>
+                        <td class="speakable" data-text="Regla para sa edad 30 sa polygamy">Regla para sa edad 30 sa polygamy</td>
+                        <td class="speakable" data-text="Active">✅ Active</td>
+                    </tr>
+                    <tr>
+                        <td class="speakable" data-text="Enero">Enero</td>
+                        <td class="speakable" data-text="Enero 17">Enero 17</td>
+                        <td class="speakable" data-text="10 Commandments for Moving On">10 Commandments for Moving On</td>
+                        <td class="speakable" data-text="Mga commandment para sa pagmove on">Mga commandment para sa pagmove on</td>
+                        <td class="speakable" data-text="Active">✅ Active</td>
+                    </tr>
+                    <tr>
+                        <td class="speakable" data-text="Enero">Enero</td>
+                        <td class="speakable" data-text="Enero 17">Enero 17</td>
+                        <td class="speakable" data-text="Polygamy Prayer">Polygamy Prayer</td>
+                        <td class="speakable" data-text="Panalangin para sa polygamy">Panalangin para sa polygamy</td>
+                        <td class="speakable" data-text="Active">✅ Active</td>
+                    </tr>
+                    <tr>
+                        <td class="speakable" data-text="Enero">Enero</td>
+                        <td class="speakable" data-text="Enero 17">Enero 17</td>
+                        <td class="speakable" data-text="Espirituwal na Dasal">Espirituwal na Dasal</td>
+                        <td class="speakable" data-text="Espirituwal na dasal para sa relasyon">Espirituwal na dasal para sa relasyon</td>
+                        <td class="speakable" data-text="Active">✅ Active</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="image-container">
+            <div class="image-card" onclick="speakText('Commandments of Polygamy')">
+                <img src="https://picsum.photos/seed/polygamy1/300/200.jpg" alt="Commandments">
+                <div class="image-title">3 Commandments of Polygamy</div>
+            </div>
+            <div class="image-card" onclick="speakText('Age 30 Rule')">
+                <img src="https://picsum.photos/seed/age30/300/200.jpg" alt="Age 30">
+                <div class="image-title">Age 30 Polygamy Rule</div>
+            </div>
+            <div class="image-card" onclick="speakText('Moving On')">
+                <img src="https://picsum.photos/seed/movingon/300/200.jpg" alt="Moving On">
+                <div class="image-title">10 Commandments for Moving On</div>
+            </div>
+            <div class="image-card" onclick="speakText('Polygamy Prayer')">
+                <img src="https://picsum.photos/seed/prayer/300/200.jpg" alt="Prayer">
+                <div class="image-title">Polygamy Prayer 2026</div>
+            </div>
+        </div>
+
+        <div class="links-section">
+            <h2 class="speakable" data-text="Mga Kaugnay na Link">🔗 MGA KAUGNAY NA LINK 🔗</h2>
+            
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-3-Commandments-of-Polygamy-2026/', '3 Commandments of Polygamy 2026')">
+                <div class="link-title">📜 3 Commandments of Polygamy 2026</div>
+                <a href="https://ragesband2.github.io/January-17-2026-3-Commandments-of-Polygamy-2026/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-3-Commandments-of-Polygamy-2026/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026/', 'Age 30 Polygamy Rule 2026')">
+                <div class="link-title">👤 Age 30 Polygamy Rule 2026</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-2/', 'Age 30 Polygamy Rule 2026 Part 2')">
+                <div class="link-title">👥 Age 30 Polygamy Rule 2026 - Part 2</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-2/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-2/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-3/', 'Age 30 Polygamy Rule 2026 Part 3')">
+                <div class="link-title">👨‍👩‍👧‍👦 Age 30 Polygamy Rule 2026 - Part 3</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-3/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-3/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-4/', 'Age 30 Polygamy Rule 2026 Part 4')">
+                <div class="link-title">💑 Age 30 Polygamy Rule 2026 - Part 4</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-4/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-4/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-5/', 'Age 30 Polygamy Rule 2026 Part 5')">
+                <div class="link-title">🌟 Age 30 Polygamy Rule 2026 - Part 5</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-5/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-5/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-6/', 'Age 30 Polygamy Rule 2026 Part 6')">
+                <div class="link-title">🎯 Age 30 Polygamy Rule 2026 - Part 6</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-6/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Age-30-Polygamy-Rule-2026-6/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-10-Commandments-for-Moving-On-Polygamy-vs.-Adultery-2026/', '10 Commandments for Moving On')">
+                <div class="link-title">🚶‍♂️ 10 Commandments for Moving On - Polygamy vs Adultery 2026</div>
+                <a href="https://ragesband2.github.io/January-17-2026-10-Commandments-for-Moving-On-Polygamy-vs.-Adultery-2026/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-10-Commandments-for-Moving-On-Polygamy-vs.-Adultery-2026/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Polygamy-Prayer-2026/', 'Polygamy Prayer 2026')">
+                <div class="link-title">🙏 Polygamy Prayer 2026</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Polygamy-Prayer-2026/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Polygamy-Prayer-2026/
+                </a>
+            </div>
+
+            <div class="link-item" onclick="handleLinkClick('https://ragesband2.github.io/January-17-2026-Espirituwal-na-Dasal-para-sa-Relasyon-2026/', 'Espirituwal na Dasal')">
+                <div class="link-title">✨ Espirituwal na Dasal para sa Relasyon 2026</div>
+                <a href="https://ragesband2.github.io/January-17-2026-Espirituwal-na-Dasal-para-sa-Relasyon-2026/" target="_blank" class="link-url">
+                    https://ragesband2.github.io/January-17-2026-Espirituwal-na-Dasal-para-sa-Relasyon-2026/
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="voice-controls">
+        <button class="voice-btn male-voice" onclick="setVoiceType('male')">👨 Lalaki Boses</button>
+        <button class="voice-btn female-voice" onclick="setVoiceType('female')">👩 Babae Boses</button>
+    </div>
+
+    <script>
+        let currentVoiceType = 'female';
+        let voices = [];
+
+        // Initialize voices
+        function initVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        // Wait for voices to be loaded
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = initVoices;
+        }
+
+        // Set voice type
+        function setVoiceType(type) {
+            currentVoiceType = type;
+            const message = type === 'male' ? 'Lalaki boses ang napili' : 'Babae boses ang napili';
+            speakText(message);
+        }
+
+        // Get appropriate voice
+        function getVoice() {
+            const filipinoVoices = voices.filter(voice => 
+                voice.lang.includes('fil') || voice.lang.includes('tl')
+            );
+            
+            if (filipinoVoices.length > 0) {
+                return currentVoiceType === 'male' 
+                    ? filipinoVoices.find(v => v.name.toLowerCase().includes('male')) || filipinoVoices[0]
+                    : filipinoVoices.find(v => v.name.toLowerCase().includes('female')) || filipinoVoices[0];
+            }
+            
+            // Fallback to English voices
+            const englishVoices = voices.filter(voice => voice.lang.includes('en'));
+            if (englishVoices.length > 0) {
+                return currentVoiceType === 'male'
+                    ? englishVoices.find(v => v.name.toLowerCase().includes('male')) || englishVoices[0]
+                    : englishVoices.find(v => v.name.toLowerCase().includes('female')) || englishVoices[0];
+            }
+            
+            return voices[0];
+        }
+
+        // Speak text function
+        function speakText(text) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = getVoice();
+            utterance.rate = 0.9;
+            utterance.pitch = currentVoiceType === 'male' ? 0.8 : 1.0;
+            utterance.volume = 1.0;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Handle link click
+        function handleLinkClick(url, title) {
+            // Speak the title first
+            speakText(`Bubuksan ang ${title}. Mangyaring hintay...`);
+            
+            // Wait for speech to finish before opening link
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 2000);
+        }
+
+        // Add click listeners to speakable elements
+        document.addEventListener('DOMContentLoaded', function() {
+            initVoices();
+            
+            // Add click listeners to all speakable elements
+            const speakableElements = document.querySelectorAll('.speakable');
+            speakableElements.forEach(element => {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const text = this.getAttribute('data-text') || this.textContent;
+                    speakText(text);
+                });
+            });
+
+            // Add hover effects with sound
+            const linkItems = document.querySelectorAll('.link-item');
+            linkItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.background = 'linear-gradient(135deg, #667eea15, #764ba215)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.background = 'white';
+                });
+            });
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'v' || e.key === 'V') {
+                    currentVoiceType = currentVoiceType === 'male' ? 'female' : 'male';
+                    const message = currentVoiceType === 'male' ? 'Lalaki boses' : 'Babae boses';
+                    speakText(`Napili ang ${message}`);
+                }
+            });
+
+            // Welcome message
+            setTimeout(() => {
+                speakText('Maligayang pagdating sa Talahanayan ng Polygamy Rules para sa 2026. Mag-click sa anumang salita o link para marinig ang boses.');
+            }, 1000);
+        });
+
+        // Add image hover sound effect simulation
+        const imageCards = document.querySelectorAll('.image-card');
+        imageCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.filter = 'hue-rotate(45deg) saturate(1.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.filter = 'none';
+            });
+        });
+
+        // Add table row click sound
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('click', function() {
+                const cells = this.querySelectorAll('td');
+                let rowText = '';
+                cells.forEach((cell, index) => {
+                    if (index < cells.length - 1) {
+                        rowText += cell.textContent + ', ';
+                    }
+                });
+                speakText(rowText);
+            });
+        });
+    </script>
+</body>
+</html>
